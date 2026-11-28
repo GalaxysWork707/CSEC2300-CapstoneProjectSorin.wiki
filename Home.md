@@ -37,6 +37,26 @@ All core project deliverables are organized within the workspace:
 
 ---
 
+## 🛡️ Governance Artifacts: AI-Use Policy, Risk Register & IR Note
+
+### 1. Local AI-Use Policy
+* **Approved Tooling:** All AI-assisted log triage and forensic summarization run exclusively on the offline containerized stack (`capstone_ollama` running `llama3.2:3b` via `capstone_open_webui`).
+* **Zero Cloud Egress:** Uploading raw server logs, employee PII, SHA-256 manifests, or proprietary Lone Star Energy Ops files to external cloud LLMs is strictly prohibited.
+* **Human-in-the-Loop Verification:** All AI-generated timeline summaries and MITRE ATT&CK mappings are manually verified against read-only (`:ro`) raw artifacts before inclusion in final reports.
+
+### 2. Incident Response (IR) Summary Note
+* **Incident ID:** `LSEO-IR-2026-014` (Off-Hours Privileged VPN Login & 4.2 GB Data Staging)
+* **Containment Status:** Contained at `02:19 UTC` via automated DLP egress block and active VPN session revocation; zero confirmed external data loss.
+* **Forensic Preservation & Legal Mapping:** Original artifacts hashed via SHA-256 and preserved under Chain of Custody (`04_chain_of_custody.md`) in alignment with CFAA (18 U.S.C. § 1030) and Texas Penal Code § 33.02.
+
+### 3. Accepted Residual Risk Register
+| Risk ID | Risk Description | Likelihood / Impact | Treatment | Compensating Controls |
+| :--- | :--- | :--- | :--- | :--- |
+| **RSK-01** | Authorized insider viewing sensitive data on screen or photographing monitor with a personal device | Low / Medium | **Accepted** | Screen watermarking, quarterly privileged access reviews, and UEBA alerting |
+| **RSK-02** | Low-and-slow exfiltration of small file chunks below DLP bulk-transfer thresholds | Low / Medium | **Mitigated / Monitored** | Cumulative daily egress anomaly alerts and read-only (`:ro`) forensic mounts |
+
+
+
 ## 🚀 Getting Started
 
 1. **Clone the repository:**
