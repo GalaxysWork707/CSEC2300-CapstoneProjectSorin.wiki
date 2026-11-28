@@ -33,7 +33,7 @@ All core project deliverables are organized within the workspace:
 | `09_executive_summary.md` | High-level overview for non-technical stakeholders. |
 | `10_technical_forensic_report.md` | Deep-dive technical report with log excerpts and hashes. |
 | `11_policy_recommendations.md` | Mitigation strategies aligned with NIST CSF and CIS Controls. |
-| `12_ai_policy_and_ir_note.md` | What was learned. |
+| `12_ai_policy_and_ir_note.md` | Local AI-Use Policy, Incident Response (IR) Summary Note, and Accepted Residual Risk Register.. |
 
 ---
 
