@@ -12,7 +12,9 @@ To ensure data privacy and independent execution, the investigation environment 
 
 * **Ollama (`capstone_ollama`):** Local offline LLM runner hosting `llama3.2:3b` for local inference and automated analysis queries.
 * **Open WebUI (`capstone_open_webui`):** ChatGPT-style graphical interface running at `http://localhost:3000` for interacting with the local model.
-* **JupyterLab (`capstone_jupyter`):** Forensic workspace running at `http://localhost:8888`, mapped directly to the local `./docs` directory for script execution and document management.
+## Container Network Segmentation
+- **`jupyterlab` (`8888:8888`) & `open-webui` (`3000:8080`):** Attached to both `frontend_net` and `backend_net` so the analyst workstation can reach the web interfaces while communicating internally with the inference backend.
+- **`ollama` (`llama3.2:3b`):** Isolated exclusively on `backend_net` (`internal: true`) with no host ports exposed, keeping port `11434` internal to the compose network.
 
 ---
 
@@ -49,13 +51,25 @@ All core project deliverables are organized within the workspace:
 * **Containment Status:** Contained at `02:19 UTC` via automated DLP egress block and active VPN session revocation; zero confirmed external data loss.
 * **Forensic Preservation & Legal Mapping:** Original artifacts hashed via SHA-256 and preserved under Chain of Custody (`04_chain_of_custody.md`) in alignment with CFAA (18 U.S.C. § 1030) and Texas Penal Code § 33.02.
 
-### 3. Accepted Residual Risk Register
+### 3. Evidence Integrity Verification (`06_incident_timeline.md`)
+- **Target Path:** `/home/jovyan/evidence/docs/06_incident_timeline.md` (mounted read-only via `:ro`).
+- **SHA-256 Digest:** `cb7ceff0aa855e5a98403b9596a07368c48adac458e414e821b152dd87574e83`
+- **Tamper Test:** Appending to the read-only mount triggered `OSError: [Errno 30] Read-only file system` and left the SHA-256 hash unchanged (`Integrity Intact: True`).
+- **Agent Check:** `forensic_triage_agent.ipynb` confirmed `"writable": false` during automated inspection.
+
+### 4. Accepted Residual Risk Register
 | Risk ID | Risk Description | Likelihood / Impact | Treatment | Compensating Controls |
 | :--- | :--- | :--- | :--- | :--- |
 | **RSK-01** | Authorized insider viewing sensitive data on screen or photographing monitor with a personal device | Low / Medium | **Accepted** | Screen watermarking, quarterly privileged access reviews, and UEBA alerting |
 | **RSK-02** | Low-and-slow exfiltration of small file chunks below DLP bulk-transfer thresholds | Low / Medium | **Mitigated / Monitored** | Cumulative daily egress anomaly alerts and read-only (`:ro`) forensic mounts |
 
-
+## Insider Threat Triage Findings (`j.doe` — `2026-11-02`)
+- **22:14:05 (Auth Server / VPN):** Off-hours login by `j.doe` from `192.168.1.105`.
+- **22:18:40 (Workstation-04):** Local privilege escalation attempt (`SYSTEM`) via `powershell.exe`.
+- **22:31:12 (SCADA Gateway):** Unauthorized access attempt from `j.doe` / `10.0.4.12` to restricted SCADA telemetry logs.
+- **22:45:00 (Data Store):** Sensitive database exports compressed into a `.tar.gz` archive for staging.
+- **23:02:18 (Edge Firewall):** Outbound SSH exfiltration channel from `10.0.4.12` to `45.33.32.156`.
+- **23:15:45 (Workstation-04):** Event log clearing via `wevtutil cl System`.
 
 ## 🚀 Getting Started
 
