@@ -11,9 +11,13 @@ Welcome to the official documentation and wiki for the **Lone Star Energy Ops** 
 To ensure data privacy and independent execution, the investigation environment runs entirely locally via Docker Compose:
 
 * **Ollama (`capstone_ollama`):** Local offline LLM runner hosting `llama3.2:3b` for local inference and automated analysis queries.
+
 * **Open WebUI (`capstone_open_webui`):** ChatGPT-style graphical interface running at `http://localhost:3000` for interacting with the local model.
 ## Container Network Segmentation
+
+- **JupyterLab (`capstone_jupyter`):** Forensic notebook workspace running at `http://localhost:8888`, with `./work` mounted at `/work` (read/write) and `.` mounted at `/home/jovyan/evidence` (read-only `:ro`).
 - **`jupyterlab` (`8888:8888`) & `open-webui` (`3000:8080`):** Attached to both `frontend_net` and `backend_net` so the analyst workstation can reach the web interfaces while communicating internally with the inference backend.
+
 - **`ollama` (`llama3.2:3b`):** Isolated exclusively on `backend_net` (`internal: true`) with no host ports exposed, keeping port `11434` internal to the compose network.
 
 ---
